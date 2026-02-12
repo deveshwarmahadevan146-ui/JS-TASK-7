@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <title>JavaScript Events</title>
+  </head>
+  <body>
+    <h3>1. Button Click Event</h3>
+    <button id="btn1">Click Me</button>
+    <h3>2. Show Input While Typing</h3>
+    <input type="text" id="inputBox" placeholder="Type something" />
+    <p id="output"></p>
+
+    <h3>3. Form Submit</h3>
+    <form id="myForm">
+      <input type="text" placeholder="Enter your name" required />
+      <button type="submit">Submit</button>
+    </form>
+
+    <h3>4. Another Button</h3>
+    <button id="btn2">Press Me</button>
+
+    <script>
+      document.getElementById("btn1").addEventListener("click", function () {
+        alert("Button 1 clicked!");
+      });
+
+      document
+        .getElementById("inputBox")
+        .addEventListener("input", function () {
+          document.getElementById("output").textContent = this.value;
+        });
+
+      document
+        .getElementById("myForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // stop page refresh
+          alert("Form submitted!");
+        });
+
+      document.getElementById("btn2").addEventListener("click", function () {
+        console.log("Button 2 clicked!");
+      });
+    </script>
+  </body>
+</html>
